@@ -1,64 +1,134 @@
-*{
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     text-align: center;
 }
-h1{
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #ffffff);
+    color: #222;
+}
+
+/* Heading */
+h1 {
     background-color: cadetblue;
+    color: white;
     height: 5rem;
     line-height: 5rem;
-}
-.choise-contaner{
-    height: 165px;
-    width: 165px;
-    border-radius: 50%;
-
+    font-size: 2.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-.choise-contaner:hover{
-    cursor: pointer;
-    background-color: #001b31;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-img{
-    height: 150px;
-    width: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-
-}
-.choises-contaner{
+/* Choices */
+#choices-container {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 3rem;
     margin-top: 5rem;
 }
-.Score-bord{
+
+.choice {
+    height: 165px;
+    width: 165px;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2rem;
-    margin-top: 3rem;
-    gap: 5rem;
-}
-#user-score,#comp-score{
-    font-size: 4rem;
+    transition: 0.3s ease;
+    cursor: pointer;
 }
 
-.msg-contaner{
+.choice:hover {
+    background-color: #001b31;
+    transform: scale(1.08);
+}
+
+.choice img {
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+}
+
+/* Score Board */
+.score-board {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6rem;
+    margin-top: 4rem;
+    font-size: 1.5rem;
+}
+
+.score p:first-child {
     font-size: 4rem;
+    font-weight: bold;
 }
-#msg{
-    background-color: aquamarine;
-    color: rgb(14, 15, 15);
-    height: 5rem;
-    line-height: 5rem;
-    font-size: 3rem;
+
+.score p:last-child {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Message */
+.msg-container {
     margin-top: 3rem;
-    display: inline;
-    padding: 1rem;
-    border-radius: 1rem;
 }
+
+#msg {
+    display: inline-block;
+    background-color: aquamarine;
+    color: #0e0f0f;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    min-width: 250px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 1.8rem;
+        height: 4rem;
+        line-height: 4rem;
+    }
+
+    #choices-container {
+        gap: 1rem;
+        margin-top: 3rem;
+    }
+
+    .choice {
+        width: 100px;
+        height: 100px;
+    }
+
+    .choice img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .score-board {
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+
+    .score p:first-child {
+        font-size: 3rem;
+    }
+
+    #msg {
+        font-size: 1.2rem;
+        padding: 0.8rem 1rem;
+    }
+}
+
